@@ -84,6 +84,20 @@ Create an API Gateway **HTTP API** with Lambda proxy integration. Add an `ANY /m
 https://YOUR_API_ID.execute-api.ap-south-1.amazonaws.com/mcp
 ```
 
+## Connect through AgentCore Gateway
+
+Keep the Lambda image command as `src.server.handler` and expose the function through the API Gateway `ANY /mcp` route described above.
+
+In Amazon Bedrock AgentCore Gateway, add an **MCP server target** using the full API Gateway endpoint:
+
+```text
+https://YOUR_API_ID.execute-api.ap-south-1.amazonaws.com/mcp
+```
+
+Use `DEFAULT` listing mode so AgentCore synchronizes the tools exposed by FastMCP. No separate tool-schema JSON is needed because AgentCore discovers the tools through MCP `tools/list`.
+
+For initial testing you can use no outbound authorization. For production, configure IAM authorization on API Gateway and select IAM (SigV4) outbound authorization for the AgentCore target.
+
 ## Connect an MCP client
 
 Configure a client that supports Streamable HTTP with the deployed output URL:
